@@ -1,0 +1,46 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ravix",
+  "version": "1.0.0",
+  "description": "Connect coding agents to Ravix (ravix.sh) to run tasks in persistent cloud sandboxes called tracks.",
+  "author": {
+    "name": "Ravi Inc",
+    "url": "https://ravix.sh"
+  },
+  "homepage": "https://ravix.sh",
+  "repository": "https://github.com/ravix-hq/ravix-plugin",
+  "license": "MIT",
+  "keywords": [
+    "ravix",
+    "mcp",
+    "agents",
+    "sandbox",
+    "cloud",
+    "tracks",
+    "pull-requests"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Ravix",
+        "shortDescription": "Cloud sandboxes for agents",
+        "longDescription": "Ravix runs coding agents in persistent cloud sandboxes called tracks: one branch, one machine, and one pull request per track. Connect to the Ravix MCP server via OAuth to list projects, open tracks, send prompts, wait for results, and manage pull requests.",
+        "developerName": "Ravi Inc",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Interactive",
+          "Write"
+        ],
+        "websiteURL": "https://ravix.sh",
+        "privacyPolicyURL": "https://ravix.sh/privacy",
+        "supportURL": "https://github.com/ravix-hq/ravix-plugin/issues",
+        "defaultPrompt": [
+          "Use Ravix to fix the failing tests in my repo and tell me when the pull request is ready"
+        ],
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png",
+        "brandColor": "#F89950"
+      }
+    }
+  }
+}

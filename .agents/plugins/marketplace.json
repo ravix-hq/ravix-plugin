@@ -1,0 +1,20 @@
+{
+  "name": "ravix",
+  "interface": {
+    "displayName": "Ravix"
+  },
+  "plugins": [
+    {
+      "name": "ravix",
+      "source": {
+        "source": "local",
+        "path": "."
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

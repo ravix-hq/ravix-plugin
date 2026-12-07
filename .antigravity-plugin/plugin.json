@@ -1,0 +1,29 @@
+{
+  "name": "ravix",
+  "displayName": "Ravix",
+  "version": "1.0.0",
+  "description": "Connect Antigravity to Ravix (ravix.sh) to run coding agents in persistent cloud sandboxes called tracks: one branch, one machine, and one pull request per track.",
+  "author": {
+    "name": "Ravi Inc",
+    "url": "https://ravix.sh"
+  },
+  "homepage": "https://ravix.sh",
+  "repository": "https://github.com/ravix-hq/ravix-plugin",
+  "license": "MIT",
+  "logo": "assets/logo.png",
+  "category": "Developer Tools",
+  "keywords": [
+    "ravix",
+    "mcp",
+    "agents",
+    "sandbox",
+    "cloud",
+    "tracks",
+    "pull-requests"
+  ],
+  "suggestedPrompts": [
+    "Use Ravix to fix the failing tests in my repo and tell me when the pull request is ready",
+    "List my Ravix projects and check active tracks",
+    "Open a new Ravix track to implement this feature and monitor progress"
+  ]
+}

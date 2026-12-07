@@ -1,0 +1,34 @@
+{
+  "name": "ravix",
+  "version": "1.0.0",
+  "description": "Connect Kimi Code to Ravix (ravix.sh) to run coding agents in persistent cloud sandboxes called tracks.",
+  "author": {
+    "name": "Ravi Inc",
+    "url": "https://ravix.sh"
+  },
+  "homepage": "https://ravix.sh",
+  "repository": "https://github.com/ravix-hq/ravix-plugin",
+  "license": "MIT",
+  "keywords": [
+    "ravix",
+    "mcp",
+    "agents",
+    "sandbox",
+    "cloud",
+    "tracks",
+    "pull-requests"
+  ],
+  "skills": "./skills/",
+  "mcpServers": {
+    "ravix": {
+      "type": "http",
+      "url": "https://app.ravix.sh/mcp"
+    }
+  },
+  "interface": {
+    "displayName": "Ravix",
+    "shortDescription": "Cloud sandboxes for agents",
+    "developerName": "Ravi Inc",
+    "websiteURL": "https://ravix.sh"
+  }
+}

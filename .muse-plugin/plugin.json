@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "name": "ravix",
+  "displayName": "Ravix",
+  "version": "1.0.0",
+  "description": "Connect Muse Code to Ravix (ravix.sh) to run coding agents in persistent cloud sandboxes called tracks.",
+  "logo": "assets/logo.png",
+  "author": {
+    "name": "Ravi Inc",
+    "url": "https://ravix.sh"
+  },
+  "compat": {
+    "source": "native",
+    "manifestDir": ".muse-plugin"
+  },
+  "capabilities": {
+    "skills": [
+      {
+        "id": "ravix",
+        "path": "skills/ravix/SKILL.md",
+        "enabledDefault": true
+      }
+    ],
+    "commands": [],
+    "hooks": [],
+    "mcpServers": [
+      {
+        "id": "ravix",
+        "transport": "http",
+        "url": "https://app.ravix.sh/mcp"
+      }
+    ],
+    "reminders": []
+  }
+}

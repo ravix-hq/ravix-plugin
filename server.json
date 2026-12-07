@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ravix-hq/ravix",
+  "title": "Ravix",
+  "description": "Run coding agents in persistent cloud sandboxes (tracks) with their own branches and PRs.",
+  "version": "1.0.0",
+  "websiteUrl": "https://ravix.sh",
+  "repository": {
+    "url": "https://github.com/ravix-hq/ravix-plugin",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/ravix-hq/ravix-plugin/main/assets/logo.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "1024x1024"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://app.ravix.sh/mcp"
+    }
+  ]
+}
