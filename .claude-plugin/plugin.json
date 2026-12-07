@@ -1,0 +1,23 @@
+{
+  "name": "ravix",
+  "version": "1.0.0",
+  "description": "Connect Claude Code to Ravix (ravix.sh). Ravix runs coding agents in persistent cloud sandboxes called tracks: one branch, one machine, and one pull request per track.",
+  "author": {
+    "name": "Ravi Inc",
+    "url": "https://ravix.sh"
+  },
+  "homepage": "https://ravix.sh",
+  "repository": "https://github.com/ravix-hq/ravix-plugin",
+  "license": "MIT",
+  "keywords": [
+    "ravix",
+    "mcp",
+    "agents",
+    "sandbox",
+    "cloud",
+    "tracks",
+    "pull-requests"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

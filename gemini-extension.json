@@ -1,0 +1,13 @@
+{
+  "name": "ravix",
+  "version": "1.0.0",
+  "description": "Connect Gemini CLI to Ravix (ravix.sh) to run coding agents in persistent cloud sandboxes called tracks.",
+  "mcpServers": {
+    "ravix": {
+      "httpUrl": "https://app.ravix.sh/mcp",
+      "oauth": {
+        "enabled": true
+      }
+    }
+  }
+}

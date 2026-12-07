@@ -1,0 +1,33 @@
+{
+  "name": "ravix",
+  "description": "Official Ravix plugin marketplace for Grok Build and Grok Bot.",
+  "owner": {
+    "name": "Ravi Inc",
+    "url": "https://ravix.sh"
+  },
+  "plugins": [
+    {
+      "name": "ravix",
+      "description": "Run coding agents in persistent cloud sandboxes called tracks via the Ravix MCP server.",
+      "category": "development",
+      "source": {
+        "type": "local",
+        "path": "./"
+      },
+      "homepage": "https://ravix.sh",
+      "author": {
+        "name": "Ravi Inc",
+        "url": "https://ravix.sh"
+      },
+      "keywords": [
+        "ravix",
+        "mcp",
+        "agents",
+        "sandbox",
+        "cloud",
+        "tracks",
+        "pull-requests"
+      ]
+    }
+  ]
+}
