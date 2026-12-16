@@ -122,9 +122,9 @@ link.
 | `gemini-extension.json` | Gemini CLI extension manifest. |
 | `POWER.md` | Kiro Power steering document. |
 | `skills/ravix/SKILL.md` | Shared Agent Skill instructions for the Ravix workflow. |
-| `assets/logo.png` | Ravix logo (`1024x1024` PNG). |
-| `assets/logo-solid.png` | Ravix logo on an opaque white background (`1024x1024` PNG). |
-| `assets/logo-solid-512.png` | Ravix logo on an opaque white background (`512x512` PNG). |
+| [assets/logo.png](assets/logo.png) | Ravix logo (1024x1024 PNG). |
+| [assets/logo-solid.png](assets/logo-solid.png) | Ravix logo on an opaque white background (1024x1024 PNG). |
+| [assets/logo-solid-512.png](assets/logo-solid-512.png) | Ravix logo on an opaque white background (512x512 PNG). |
 | `.cursor-plugin/plugin.json` | Cursor plugin manifest. |
 | `.claude-plugin/plugin.json` | Claude Code plugin manifest. |
 | `.claude-plugin/marketplace.json` | Claude Code self-hosted marketplace catalog. |

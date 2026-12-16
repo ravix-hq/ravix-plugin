@@ -1,5 +1,6 @@
 {
   "name": "ravix",
+  "displayName": "Ravix",
   "version": "1.0.0",
   "description": "Connect Claude Code to Ravix (ravix.sh). Ravix is a shared, always-on cloud workspace where a team's coding agents run. Each task has its own machine, branch, and pull request.",
   "author": {
@@ -19,5 +20,9 @@
     "pull-requests"
   ],
   "skills": "./skills/",
-  "mcpServers": "./.mcp.json"
+  "mcpServers": "./.mcp.json",
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://ravix.sh/privacy",
+  "documentationUrl": "https://github.com/ravix-hq/ravix-plugin#readme",
+  "supportUrl": "https://github.com/ravix-hq/ravix-plugin/issues"
 }
