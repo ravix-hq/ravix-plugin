@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ravix",
   "version": "1.0.0",
-  "description": "Connect coding agents to Ravix (ravix.sh) to run tasks in persistent cloud sandboxes called tracks.",
+  "description": "Connect coding agents to Ravix (ravix.sh) to run tasks in a shared, always-on cloud workspace for coding agents.",
   "author": {
     "name": "Ravi Inc",
     "url": "https://ravix.sh"
@@ -16,15 +16,15 @@
     "agents",
     "sandbox",
     "cloud",
-    "tracks",
+    "tasks",
     "pull-requests"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Ravix",
-        "shortDescription": "Cloud sandboxes for agents",
-        "longDescription": "Ravix runs coding agents in persistent cloud sandboxes called tracks: one branch, one machine, and one pull request per track. Connect to the Ravix MCP server via OAuth to list projects, open tracks, send prompts, wait for results, and manage pull requests.",
+        "shortDescription": "Shared cloud workspace for coding agents",
+        "longDescription": "Ravix is a shared, always-on cloud workspace where a team's coding agents run. Each task has its own machine, branch, and pull request. Connect to the Ravix MCP server via OAuth to list projects, start tasks, send prompts, wait for results, and manage pull requests.",
         "developerName": "Ravi Inc",
         "category": "Developer Tools",
         "capabilities": [

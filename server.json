@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.ravix-hq/ravix",
   "title": "Ravix",
-  "description": "Run coding agents in persistent cloud sandboxes (tracks) with their own branches and PRs.",
+  "description": "A shared, always-on cloud workspace where a team's coding agents run; each task has its own machine, branch, and pull request.",
   "version": "1.0.0",
   "websiteUrl": "https://ravix.sh",
   "repository": {

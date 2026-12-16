@@ -1,7 +1,7 @@
 {
   "name": "ravix",
   "version": "1.0.0",
-  "description": "Connect coding agents to Ravix (ravix.sh) to run tasks in persistent cloud sandboxes called tracks.",
+  "description": "Connect coding agents to Ravix (ravix.sh) to run tasks in a shared, always-on cloud workspace for coding agents.",
   "author": {
     "name": "Ravi Inc",
     "url": "https://ravix.sh"
@@ -15,7 +15,7 @@
     "agents",
     "sandbox",
     "cloud",
-    "tracks",
+    "tasks",
     "pull-requests"
   ],
   "skills": "./skills/",

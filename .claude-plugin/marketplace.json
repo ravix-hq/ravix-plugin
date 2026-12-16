@@ -10,7 +10,7 @@
     {
       "name": "ravix",
       "source": "./",
-      "description": "Connect Claude Code to Ravix (ravix.sh) to run coding agents in persistent cloud sandboxes called tracks.",
+      "description": "Connect Claude Code to Ravix (ravix.sh) to run coding agents in a shared, always-on cloud workspace where each task has its own machine, branch, and pull request.",
       "version": "1.0.0",
       "author": {
         "name": "Ravi Inc",
@@ -26,7 +26,7 @@
         "agents",
         "sandbox",
         "cloud",
-        "tracks",
+        "tasks",
         "pull-requests"
       ]
     }
