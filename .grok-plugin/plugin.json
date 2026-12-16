@@ -1,7 +1,7 @@
 {
   "name": "ravix",
   "version": "1.0.0",
-  "description": "Connect Grok Build and Grok Bot to Ravix (ravix.sh) to run coding agents in persistent cloud sandboxes called tracks.",
+  "description": "Connect Grok Build and Grok Bot to Ravix (ravix.sh) to run coding agents in a shared, always-on cloud workspace where each task has its own machine, branch, and pull request.",
   "author": {
     "name": "Ravi Inc",
     "url": "https://ravix.sh"
@@ -18,7 +18,7 @@
     "agents",
     "sandbox",
     "cloud",
-    "tracks",
+    "tasks",
     "pull-requests"
   ]
 }

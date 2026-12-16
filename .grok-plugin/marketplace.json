@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "ravix",
-      "description": "Run coding agents in persistent cloud sandboxes called tracks via the Ravix MCP server.",
+      "description": "A shared, always-on cloud workspace where a team's coding agents run; each task has its own machine, branch, and pull request. Connect via the Ravix MCP server.",
       "category": "development",
       "source": {
         "type": "local",
@@ -25,7 +25,7 @@
         "agents",
         "sandbox",
         "cloud",
-        "tracks",
+        "tasks",
         "pull-requests"
       ]
     }

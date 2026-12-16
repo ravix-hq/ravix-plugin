@@ -1,7 +1,7 @@
 {
   "name": "ravix",
   "version": "1.0.0",
-  "description": "Connect Codex to Ravix (ravix.sh). Ravix runs coding agents in persistent cloud sandboxes called tracks: one branch, one machine, and one pull request per track.",
+  "description": "Connect Codex to Ravix (ravix.sh). Ravix is a shared, always-on cloud workspace where a team's coding agents run. Each task has its own machine, branch, and pull request.",
   "author": {
     "name": "Ravi Inc",
     "url": "https://ravix.sh"
@@ -15,15 +15,15 @@
     "agents",
     "sandbox",
     "cloud",
-    "tracks",
+    "tasks",
     "pull-requests"
   ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Ravix",
-    "shortDescription": "Cloud sandboxes for agents",
-    "longDescription": "Ravix runs coding agents in persistent cloud sandboxes called tracks: one branch, one machine, and one pull request per track. Connect to the Ravix MCP server via OAuth to list projects, open tracks, send prompts, wait for results, and manage pull requests.",
+    "shortDescription": "Shared cloud workspace for coding agents",
+    "longDescription": "Ravix is a shared, always-on cloud workspace where a team's coding agents run. Each task has its own machine, branch, and pull request. Connect to the Ravix MCP server via OAuth to list projects, start tasks, send prompts, wait for results, and manage pull requests.",
     "developerName": "Ravi Inc",
     "category": "Developer Tools",
     "capabilities": [

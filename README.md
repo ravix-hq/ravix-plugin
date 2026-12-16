@@ -1,11 +1,13 @@
-# Ravix Plugin
+# Ravix Plugin for Coding Agents
 
-[Ravix](https://ravix.sh) runs coding agents in persistent cloud sandboxes called
-tracks. Each track has its own machine, its own branch, and its own pull request.
+[Ravix](https://ravix.sh) is a shared, always-on cloud workspace where a team's
+coding agents run. Each task has its own machine, its own branch, and its own
+pull request.
 
 This repository packages the Ravix remote MCP server (`https://app.ravix.sh/mcp`)
-and the [`ravix` agent skill](skills/ravix/SKILL.md) for multiple coding-agent
-plugin ecosystems and marketplaces.
+and the [`ravix` agent skill](skills/ravix/SKILL.md) for many coding-agent
+clients, including Claude Code, Codex, Grok, Antigravity, Muse Code, Gemini CLI,
+GitHub Copilot, Kiro, Kimi Code, and Cursor.
 
 ## Supported ecosystems
 
@@ -60,7 +62,8 @@ environment variable.
 2. A browser window opens at `app.ravix.sh`. Sign in with GitHub if needed.
 3. Approve access for your client. The `ravix` tools are now available.
 
-To revoke access, disconnect the server in your client.
+To review or disconnect a client, open **Connected Apps** in **Your settings**
+in Ravix. Work already accepted stays queued or running.
 
 ## Tools
 
@@ -69,23 +72,43 @@ The main tools exposed by `https://app.ravix.sh/mcp`:
 | Tool | What it does |
 |---|---|
 | `list_projects` | Lists the projects you can access. Filter with `repo` or `query`. |
-| `launch_task` | Opens a track and queues its first prompt. |
-| `create_track` | Opens a track without a prompt. |
-| `send_prompt` | Queues a prompt on an existing track. |
-| `wait_task` | Waits up to 50 seconds for a task to change. |
-| `get_task` | Reads the state, reply, and outcome of one task. |
-| `close_track` | Closes a track. **Irreversible**: the machine and unpushed work are destroyed. |
+| `launch_task` | Opens a task and queues its first prompt. Returns `task_id`, `thread_id`, `prompt_request_id`, `branch`, and `url`. |
+| `create_task` | Opens a task without a prompt. |
+| `send_prompt` | Queues a prompt on an existing task (`task_id`, optional `thread_id`). |
+| `wait_prompt_request` | Waits up to 50 seconds for prompt requests to change. |
+| `get_prompt_request` | Reads the state, reply, and outcome of one prompt request. |
+| `get_track` | Reads a task (`task_id`). |
+| `preview_status` | Reads a task's preview state and link. |
+| `close_task` | Closes a task. **Irreversible**: the machine and unpushed work are destroyed. |
 
-The server also exposes tools for tracks, plans, previews, environments, and
+The server also exposes tools for plans, previews, environments, and
 workspaces. Your client lists the full toolset after you sign in.
+
+## First run and setup
+
+After sign-in, if you have not asked for anything specific, the skill lists your
+projects and offers one starter task on your repository (for example fixing
+failing tests). It launches only after you say yes.
+
+If Ravix needs setup first, the agent gives you the link the server returned:
+
+- **No project for the repository**: connect the repository in Ravix
+  (`/welcome/github`), then the agent retries `list_projects`.
+- **`agent_not_connected`**: connect a coding agent in Ravix (`/settings/agents`).
+- **`environment_setup_required`**: set up the project's environment
+  (`/p/<project_id>/settings/environment`).
+
+After you say it is done, the agent retries.
 
 ## Example
 
 > Use Ravix to fix the failing login test in acme/web, then tell me when the
 > pull request is ready.
 
-The agent calls `list_projects`, then `launch_task`, then `wait_task` until the
-task is done, and returns the track link.
+The agent calls `list_projects`, then `launch_task`, then `wait_prompt_request`
+(repeating with `since`) until the work is done, then `preview_status`. It
+returns the pull request link and the preview link (when ready), plus the task
+link.
 
 ## Contents
 
