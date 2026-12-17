@@ -21,6 +21,14 @@ description: Run coding work on Ravix (ravix.sh), a shared, always-on cloud work
 5. **Finish on a finished job.** When the work is done, call `preview_status` with `task_id`. Report back to the user: the pull request link (from the `get_prompt_request` outcome, or from `get_track`), the preview link when the preview state is ready, and the task `url`. Do not stop at only the task URL.
 6. To continue, call `send_prompt` with the same `task_id`.
 
+## Start from an issue, pull request or branch
+
+`launch_task` takes an optional `origin` (`kind`: `blank`, `branch`, `pr`, `issue`, `linear`, `repos`; plus `ref`, `repo`, `repos`), and the agent options `account_id`, `effort`, `fast`, `permission_mode`. For `linear`, put the ticket text in `prompt`. On a multi-repository project, `repo` is required.
+
+## Hand off local work
+
+To move the user's current local work to Ravix, use the `ravix-handoff` skill.
+
 ## Setup states
 
 When Ravix needs the user to do something first, the response carries a link in `message` (or `setup_url`). Give the user that exact link, never a guessed one. Explain the one step, wait for the user to say it is done, then retry. The same `request_id` may be reused for the retry.

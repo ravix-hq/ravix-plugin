@@ -19,6 +19,11 @@
         "id": "ravix",
         "path": "skills/ravix/SKILL.md",
         "enabledDefault": true
+      },
+      {
+        "id": "ravix-handoff",
+        "path": "skills/ravix-handoff/SKILL.md",
+        "enabledDefault": true
       }
     ],
     "commands": [],
