@@ -110,6 +110,12 @@ The agent calls `list_projects`, then `launch_task`, then `wait_prompt_request`
 returns the pull request link and the preview link (when ready), plus the task
 link.
 
+A handoff is different from a new task. Saying "continue this on Ravix" makes
+the agent push the branch, send the work together with a detailed summary of the
+session (decisions, rejected options, research, open questions, stopping
+point), return the task link and stop, so you take over in Ravix. Ravix
+operations use the MCP server only.
+
 ## Contents
 
 | Path | Purpose |
@@ -120,9 +126,10 @@ link.
 | `mcp_config.json` | Antigravity MCP config. |
 | `server.json` | Official MCP Registry metadata (`registry.modelcontextprotocol.io`). |
 | `gemini-extension.json` | Gemini CLI extension manifest. |
+| `tests/validate.sh` | Validates JSON manifests and the handoff guidance. |
 | `POWER.md` | Kiro Power steering document. |
 | `skills/ravix/SKILL.md` | Shared Agent Skill instructions for the Ravix workflow. |
-| `skills/ravix-handoff/SKILL.md` | Skill that hands local work to Ravix: push a branch, open a task from it. |
+| `skills/ravix-handoff/SKILL.md` | Skill that hands local work and a detailed session summary to Ravix: push a branch, open a task from it, return the URL and stop. |
 | [assets/logo.png](assets/logo.png) | Ravix logo (1024x1024 PNG). |
 | [assets/logo-solid.png](assets/logo-solid.png) | Ravix logo on an opaque white background (1024x1024 PNG). |
 | [assets/logo-solid-512.png](assets/logo-solid-512.png) | Ravix logo on an opaque white background (512x512 PNG). |
