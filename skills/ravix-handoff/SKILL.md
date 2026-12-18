@@ -1,74 +1,50 @@
 ---
 name: ravix-handoff
-description: Hand the current local work and its session history to Ravix (ravix.sh). Use when the user asks to continue, finish, take over, or move what they are doing in this local session on Ravix or a cloud agent. It pushes the work to a branch and opens a Ravix task that starts from it, with a detailed summary of the whole session. After it returns the task URL the sending agent stops. Needs the ravix MCP server; the general ravix skill covers the rest of Ravix.
+description: Move the current local work, together with the working conversation behind it, to Ravix (ravix.sh) so the user can carry on there. Use whenever the user wants the work they are doing in this session to continue on Ravix or a cloud agent, however they put it. It pushes the work to a branch and opens a Ravix task that starts from it, with a detailed summary of the session, then stops after returning the task URL. Needs the ravix MCP server; the general ravix skill covers the rest of Ravix.
 ---
 
 # Hand off local work to Ravix
 
-A handoff is not a new task. A new task gets a focused objective. A handoff transfers the work **and the working conversation** so the recipient can continue where this session stopped and the user can keep steering in Ravix without repeating anything.
+## What kind of request is this?
 
-## Three intents
+Decide from what the user wants, not from the words they used.
 
-| Intent | What to send | Then |
-|---|---|---|
-| **New task** ("start a task to fix X") | A focused objective with the relevant context. | Give the URL. Follow it only if asked. |
-| **Handoff** ("continue this on Ravix", "I'll take over there") | The work plus the detailed session history (below). | Give the URL and **stop**. The user works in Ravix now. |
-| **Finish or monitor** ("get this to a PR", "tell me when it is done") | As above, plus the outcome wanted. | Follow the task through that outcome with the `ravix` skill. |
+- **Starting something new:** they want a task run on Ravix. Send a focused objective with the relevant context.
+- **Moving this work over:** they want to carry on there, or take over themselves. Send the work and the history of this session, give the task URL, and stop. The user continues in Ravix.
+- **Seeing it through:** they ask you to get the work to a finished state or to keep them posted. Follow the task to that outcome with the `ravix` skill.
 
-If the request is a handoff, the generic follow-up steps of the `ravix` skill do not apply.
+If it is unclear whether they want you to keep following the task or stop, stop after the URL. They can ask for more.
 
-## Rules
-
-- Use only the Ravix MCP tools for Ravix operations. If they are not available in this session, tell the user what is missing (the `ravix` MCP server is not connected or not authorized) and stop. Do not use the Ravix web UI, a browser, the CLI or the API as a workaround.
-- After a successful launch, give the task `url` and stop. No polling (`wait_prompt_request`, `get_prompt_request`, `get_track`), no `preview_status`, no follow-up prompts, no request for a pull request, unless the user explicitly asks.
+A handoff is not a new task: the recipient must be able to continue the conversation, not just the code.
 
 ## Steps
 
 1. **Check the tree.** Run `git status`. If a file should not be committed (secrets, build output, unrelated changes), ask the user first.
 2. **Push.** Commit all the work and push it to a branch on `origin`. Use the current branch, or make a new one if you are on the default branch. Never force-push. If the push fails, tell the user and stop: Ravix cannot read a branch that is not on GitHub.
 3. **Find the project.** Call `list_projects` with `repo` set to the `origin` remote as `owner/name`. If it returns no items, give the user the `setup_url` from the answer and stop.
-4. **Write the brief.** Review the entire relevant conversation first (see below), then write the brief.
+4. **Write the brief** (below).
 5. **Launch.** Call `launch_task` with `repo`, a new `request_id`, `origin` set to `{"kind": "branch", "ref": "<pushed branch>"}`, and the brief as `prompt`. The task starts from the pushed commits on a new `ravix/` branch.
-6. **Report.** Give the user the task `url` and stop.
+6. **Report.** Give the user the task `url`. For a handoff, stop there: no polling, preview checks, follow-up prompts or pull request requests unless the user asks.
 
-## The handoff brief
+Use the Ravix MCP tools for Ravix operations. If they are not available in this session, say what is missing and stop; do not try to do the same thing through the Ravix web UI.
 
-The reader did not see this session. Re-read the whole relevant conversation, not just the last few turns, and cover what applies. Scale the detail to the session: a long, winding session needs a long brief. Do not cut it to an arbitrary length.
+## The brief
 
-**History (what happened and why):**
+The reader did not see this session. Read the whole relevant conversation, not just the last few turns, and write what the recipient needs to understand it:
 
-- **Original objective and motivation**, in the user's words.
-- **Chronology of changes of direction:** what changed, when, and what triggered it.
-- **Research:** sources (with links), what was found, and the conclusions drawn.
-- **Constraints and corrections** the user gave, including where they corrected the agent.
-- **Alternatives considered and why each was rejected** or ranked lower.
-- **Approved decisions** and the reasons the user gave.
-- **Exact wording** where it matters (headlines, names, copy, requirements, quoted instructions).
+- why the user wants this, and how their thinking changed along the way;
+- what was researched (with source links) and what was concluded;
+- constraints and corrections the user gave, and what the agent got wrong;
+- alternatives that were considered and why they were dropped or ranked lower;
+- what the user decided, as opposed to what the agent suggested;
+- what was built and where (files, branch, last commit), what was checked and the results, and what was not verified;
+- open questions, the exact stopping point, and what the user has asked to happen next, if anything.
 
-**State (where things are):**
+Quote the user's words where the exact wording matters. Mark verified facts apart from assumptions. Keep history separate from instructions, and do not turn suggested follow-ups into assignments. Leave out secrets and unrelated personal details. Do not invent history; say "not discussed" or "unknown". Let the length follow the session: a long session needs a long brief.
 
-- **Implementation:** what changed and where (files, the pushed branch, last commit).
-- **Checks and results:** what was run, what passed or failed, and what was not verified.
-- **Unresolved questions** and open risks.
-- **Exact stopping point:** what was in progress when the session ended.
-- **Authorized next steps:** only what the user asked for. If no further action was requested, say so.
+End the brief by telling the recipient to build on the existing work, treat the history as context rather than a task list, and, if no further action was requested, wait for the user.
 
-**Keep these apart, and label them:**
-
-- User decisions vs. agent suggestions.
-- Verified facts vs. assumptions or untested claims.
-- History (background) vs. instructions (what to do). Do not turn suggested follow-ups into assignments.
-
-Do not paste secrets or unrelated personal information. Do not invent missing history: write "unknown" or "not discussed".
-
-**End the brief with instructions to the recipient:** build on the existing work rather than starting over; the history above is context, not a task list; and if no further action was requested, read the history, then wait for the user.
-
-## Check before launch
-
-Ask yourself, and add what is missing:
-
-- Could the recipient explain why the user chose this approach, what they ruled out, what remains open, and what they expect next?
-- Could the user say "try the other option" in Ravix without repeating the discussion? Is "the other option" written down, with its details?
+Before launching, test the brief: could the recipient say why the user chose this approach, what they ruled out, what is still open and what they expect next? Could the user say "try the other option" without re-explaining it? If not, add what is missing.
 
 ## Setup states
 
@@ -76,34 +52,4 @@ Ask yourself, and add what is missing:
 
 ## Example (sanitized)
 
-Session: a landing page headline was chosen after comparing options. A thin brief names only the final headline, branch and passing tests; the recipient cannot tell why it was chosen. A good brief includes:
-
-```
-## Handoff: landing page hero (continue from branch landing-hero)
-
-### History
-Objective: motivate individual developers to try the product immediately.
-Compared three messages: cloud execution, shared configuration, team decisions.
-Research (links): Devin, Cursor, Factory, Niteshift, Conductor, Perplexity's
-coding agent, Ramp Inspect. User correction: the Perplexity comparison should
-use its coding agent, not Teammates. Findings: Conductor has a similar cloud
-headline; Perplexity stresses uninterrupted work; Ramp stresses collaboration.
-User doubted shared setup would drive signups. User liked team decisions but
-ranked them lower. User ruled out phone app promises. User liked "Give every
-task its own computer", the 100-agent idea and shareable previews.
-DECISION (user): option A, "Run 100 coding agents in parallel."
-Subheading: "Each agent gets its own computer and a live preview you can share
-with anyone." Three simulated interactive previews replaced the tabs.
-Rejected: shared-config message (weak signup driver), team-decisions message
-(lower priority), phone app promises (ruled out).
-
-### State
-Pushed branch landing-hero, last commit <sha>. Local tests pass.
-NOT verified: capacity for 100 agents (assumption, unconfirmed).
-Stopping point: copy and previews done; user wanted to continue in Ravix.
-Next steps authorized: none requested.
-
-### For the recipient
-Build on this work. The history is context, not a task list. Wait for the
-user's next message.
-```
+A thin brief says "Landing page headline is 'Run 100 coding agents in parallel'; branch landing-hero; tests pass." It loses the reasoning. A better one also records, in short: the goal (get individual developers to try the product now); that three messages were compared (cloud execution, shared setup, team decisions) against competitors, with links and what each emphasizes; that the user doubted shared setup would drive signups, liked team decisions but ranked them lower, and ruled out phone-app promises; that the user chose this headline (their decision) and why; and that capacity for 100 agents is unverified. It ends with the stopping point and "no further action requested; wait for the user".

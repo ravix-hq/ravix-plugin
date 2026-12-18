@@ -10,13 +10,15 @@ description: Run coding work on Ravix (ravix.sh), a shared, always-on cloud work
 - The user asks to run work on Ravix or hand it to a cloud agent.
 - The user asks about the state, pull request, or preview of a Ravix task.
 
-## Pick the intent first
+## Decide what the user wants first
 
-- **New task** ("start a task to fix X"): launch a focused objective with the relevant context.
-- **Handoff** ("continue this on Ravix", "I'll take over there"): use the `ravix-handoff` skill. It sends the work and a detailed summary of the session, returns the task `url`, and stops. Steps 4 and 5 below do **not** apply: no polling, no `preview_status`, no follow-up prompts, no pull request request.
-- **Finish or monitor** (the user explicitly asks to get it to a pull request, or to follow or report on the work): follow the task through the requested outcome (steps 4 and 5).
+- **A new task:** launch a focused objective with the relevant context.
+- **Moving the current work over so they can continue there:** use the `ravix-handoff` skill, whatever words they used. It sends the work and the session history, returns the task `url`, and stops. Steps 4 and 5 below do not apply.
+- **Seeing a task through (a pull request, a report):** follow it as in steps 4 and 5.
 
-Use only the Ravix MCP tools for Ravix operations. If they are not available in this session, explain the blocker and stop. Do not use the Ravix web UI as a workaround.
+If it is unclear whether to keep following the task, give the URL and stop.
+
+Use the Ravix MCP tools for Ravix operations. If they are not available in this session, say what is missing; do not use the Ravix web UI instead.
 
 ## Instructions
 
@@ -25,8 +27,8 @@ Use only the Ravix MCP tools for Ravix operations. If they are not available in 
 3. Start the work:
    - Use `launch_task` with `project_id` (or `repo`), `prompt`, and a new `request_id`. Optional: `branch_name`, `runtime`, `model`, `visibility`, `attachments`. It opens a task and queues the first prompt. It returns `task_id`, `thread_id`, `prompt_request_id`, `branch`, and `url`.
    - Or use `create_task` (`project_id`, `request_id`; optional `branch_name`, `title`, `origin`), then `send_prompt` with the `task_id` (optional `thread_id`).
-4. Only when the user asked to finish or monitor the work: follow it with `wait_prompt_request` (`prompt_request_ids`, optional `since` and `timeout_ms`; waits up to 50 seconds per call). Repeat it, passing `since`, until the prompt request is done or needs input. `get_prompt_request` (`prompt_request_id`) is a single read. `get_track` (`task_id`) reads the task itself.
-5. **Finish on a finished job** (only when following the task). When the work is done, call `preview_status` with `task_id`. Report back to the user: the pull request link (from the `get_prompt_request` outcome, or from `get_track`), the preview link when the preview state is ready, and the task `url`. Do not stop at only the task URL.
+4. When the user wants the task followed: follow it with `wait_prompt_request` (`prompt_request_ids`, optional `since` and `timeout_ms`; waits up to 50 seconds per call). Repeat it, passing `since`, until the prompt request is done or needs input. `get_prompt_request` (`prompt_request_id`) is a single read. `get_track` (`task_id`) reads the task itself.
+5. **Finish on a finished job** (only when following the task). When the work is done, call `preview_status` with `task_id`. Report back to the user: the pull request link (from the `get_prompt_request` outcome, or from `get_track`), the preview link when the preview state is ready, and the task `url`. When following the task, do not stop at only the task URL.
 6. To continue, call `send_prompt` with the same `task_id`.
 
 ## Start from an issue, pull request or branch
