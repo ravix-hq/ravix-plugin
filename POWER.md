@@ -17,16 +17,17 @@ Activate this Power when the user:
 - Asks to run a coding task on Ravix or hand work to a cloud agent.
 - Asks about the status, reply, pull request, or preview of a Ravix task.
 - Wants to continue, follow up on, or close an existing Ravix task.
+- Wants to hand off the current session to Ravix and take over there.
 
 ## Workflow
 
-Follow the bundled skill in `skills/ravix/SKILL.md`:
+Follow the bundled skill in `skills/ravix/SKILL.md`. Decide from what the user wants, not their wording: a new task launches a focused objective; moving the current session's work over so they can continue in Ravix follows `skills/ravix-handoff/SKILL.md` (send the work and the session history, return the task URL, stop); seeing a task through uses steps 4 and 5 below. Use the Ravix MCP tools for Ravix operations; if they are unavailable, explain the blocker rather than using the Ravix UI.
 
 1. First run: right after sign-in, if the user has not asked for anything specific, call `list_projects`, pick the user's repository (ask if several), and offer ONE concrete starter task (for example fixing failing tests or a small README fix). Launch it only on a yes. If the user already asked for specific work, skip the offer and do that work.
 2. Find the project with `list_projects` (filter with `repo` as `owner/name` or `query`).
 3. Start work with `launch_task` (`project_id` or `repo`, `prompt`, and a fresh `request_id`; returns `task_id`, `thread_id`, `prompt_request_id`, `branch`, `url`), or use `create_task` followed by `send_prompt` with the `task_id`.
-4. Follow progress with `wait_prompt_request` (`prompt_request_ids`; repeat with `since` until done or needs input), `get_prompt_request` for one read, and `get_track` (`task_id`) to read the task.
-5. Finish: call `preview_status` with `task_id`, then report the pull request link (from the `get_prompt_request` outcome or `get_track`), the preview link when ready, and the task `url`.
+4. When the user wants the task followed: follow progress with `wait_prompt_request` (`prompt_request_ids`; repeat with `since` until done or needs input), `get_prompt_request` for one read, and `get_track` (`task_id`) to read the task.
+5. When following the task: finish by calling `preview_status` with `task_id`, then report the pull request link (from the `get_prompt_request` outcome or `get_track`), the preview link when ready, and the task `url`.
 6. Send follow-up instructions on the same task with `send_prompt`.
 
 ## Setup states
