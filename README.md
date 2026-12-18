@@ -126,7 +126,6 @@ over in Ravix. Ravix operations use the MCP server only.
 | `mcp_config.json` | Antigravity MCP config. |
 | `server.json` | Official MCP Registry metadata (`registry.modelcontextprotocol.io`). |
 | `gemini-extension.json` | Gemini CLI extension manifest. |
-| `tests/validate.sh` | Checks that every JSON manifest parses. |
 | `POWER.md` | Kiro Power steering document. |
 | `skills/ravix/SKILL.md` | Shared Agent Skill instructions for the Ravix workflow. |
 | `skills/ravix-handoff/SKILL.md` | Skill that moves local work and the session history to Ravix: push a branch, open a task from it, return the URL and stop. |
